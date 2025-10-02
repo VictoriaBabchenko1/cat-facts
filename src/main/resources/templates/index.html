@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cat Facts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex justify-content-center align-items-center py-5"
+      style="background: linear-gradient(135deg, #f8f9fa, #d6e9f9); min-height: 100vh;">
+
+<div class="card shadow-lg text-center p-4 my-4" style="max-width: 600px; width: 100%; border-radius: 20px;">
+    <h1 class="mb-4">Get Cat Facts 🐈‍⬛🐈</h1>
+
+    <form action="/fetch" method="post" class="mb-4">
+        <div class="d-flex justify-content-center align-items-center gap-2">
+            <label for="limit" class="form-label mb-0 fw-bold">Number of facts:</label>
+            <input type="number" id="limit" name="limit"
+                   class="form-control text-center"
+                   style="max-width: 100px;" value="3" min="1" max="10"/>
+            <button type="submit" class="btn btn-primary">Fetch</button>
+        </div>
+    </form>
+
+    <h2 class="mb-3">Latest Facts</h2>
+    <ul class="list-group mb-3">
+        <li class="list-group-item" th:each="fact : ${facts}" th:text="${fact}"></li>
+    </ul>
+
+    <a href="/facts" class="btn btn-success">View Saved Facts</a>
+</div>
+</body>
+</html>
